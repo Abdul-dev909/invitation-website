@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dholki Night · Afira &amp; Zeeshan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{--maroon:#4a0618;--wine:#7a0f2e;--rani:#d81b60;--marigold:#ff9f1c;--saffron:#ff6d00;--gold:#f6c453;--parrot:#2e9e5b;--cream:#fff3dc;--ink:#2a0410;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse at 50% 0%,#8f1237 0%,var(--maroon) 55%,#2a0410 100%) fixed;color:var(--cream);font-family:'Jost',system-ui,sans-serif;font-weight:300;overflow-x:hidden;line-height:1.6}
+body.lock{overflow:hidden;height:100%}
+h1,h2,h3{font-family:'Rozha One','Cormorant Garamond',Georgia,serif;font-weight:400}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic}
+section{position:relative;padding:72px 22px;max-width:980px;margin:0 auto;perspective:1200px}
+.tag{letter-spacing:.35em;text-transform:uppercase;font-size:.72rem;color:var(--gold);text-align:center;margin-bottom:10px}
+h2{font-size:clamp(1.9rem,7vw,3rem);text-align:center;color:var(--gold);margin-bottom:18px;text-shadow:0 3px 0 #0006}
+.rule{display:flex;justify-content:center;gap:10px;margin:0 auto 28px;color:var(--marigold)}
+.rule i{width:44px;height:1px;background:var(--marigold);align-self:center}
+
+/* curtain */
+#curtain{position:fixed;inset:0;z-index:100;display:flex;perspective:1400px;transition:visibility 0s 1.6s}
+#curtain.open{visibility:hidden}
+.panel{flex:1;background:repeating-linear-gradient(90deg,#8d0f30 0 14px,#a5153b 14px 28px,#6d0b25 28px 40px);position:relative;transition:transform 1.5s cubic-bezier(.7,0,.2,1);box-shadow:inset 0 0 80px #0008}
+.panel.l{transform-origin:left center;border-right:3px solid var(--gold)}
+.panel.r{transform-origin:right center;border-left:3px solid var(--gold)}
+#curtain.open .l{transform:rotateY(-105deg)}
+#curtain.open .r{transform:rotateY(105deg)}
+.seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:101;text-align:center;transition:opacity .5s,transform .8s;width:min(86vw,340px)}
+#curtain.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.6)}
+.seal small{letter-spacing:.3em;color:var(--gold);font-size:.7rem;text-transform:uppercase}
+.seal h1{font-size:2.3rem;color:var(--cream);margin:8px 0 18px;text-shadow:0 3px 12px #000a}
+.seal button,.btn{font:500 .95rem 'Jost',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:linear-gradient(135deg,var(--gold),var(--marigold));border:0;border-radius:40px;padding:14px 30px;cursor:pointer;box-shadow:0 6px 0 #a45a00,0 14px 24px #0006;transition:transform .2s,box-shadow .2s;text-decoration:none;display:inline-block}
+.btn:active,.seal button:active{transform:translateY(4px);box-shadow:0 2px 0 #a45a00}
+
+/* bunting */
+.bunting{position:absolute;top:0;left:0;right:0;height:92px;display:flex;justify-content:space-around;z-index:3;pointer-events:none}
+.bunting:before{content:"";position:absolute;top:6px;left:-2%;right:-2%;height:2px;background:var(--gold)}
+.flag{width:0;height:0;border-left:19px solid transparent;border-right:19px solid transparent;border-top:50px solid;margin-top:6px;transform-origin:50% 0;animation:sway 3.4s ease-in-out infinite alternate;filter:drop-shadow(0 4px 3px #0007)}
+@keyframes sway{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+
+/* hero */
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:110px}
+.names{font-size:clamp(2.6rem,13vw,5.6rem);line-height:1.05;color:var(--cream);text-shadow:0 4px 0 var(--wine),0 10px 30px #000a;transform-style:preserve-3d}
+.names span{display:block}
+.amp{color:var(--marigold);font-size:.5em;font-family:'Cormorant Garamond',serif;font-style:italic;margin:2px 0}
+.sub{font-size:1.25rem;color:var(--gold);margin-top:14px}
+.stage{perspective:900px;margin:8px 0 0;width:min(92vw,420px)}
+#dholak{width:100%;animation:spin 7s ease-in-out infinite alternate;transform-style:preserve-3d;filter:drop-shadow(0 26px 22px #000a)}
+@keyframes spin{from{transform:rotateY(-24deg) rotateX(8deg) translateY(0)}to{transform:rotateY(24deg) rotateX(-4deg) translateY(-12px)}}
+.beat{animation:beat .9s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes beat{50%{transform:scale(1.06)}}
+.cue{margin-top:20px;font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+
+/* petals */
+#petals{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.petal{position:absolute;top:-30px;border-radius:70% 0 70% 0;animation:fall linear infinite;opacity:.9}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotateX(540deg) rotateZ(360deg)}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(50px) rotateX(18deg);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* message */
+.msg{font-size:clamp(1.5rem,5.5vw,2.3rem);text-align:center;line-height:1.35;color:var(--cream);max-width:640px;margin:0 auto}
+.msg b{color:var(--marigold);font-weight:700}
+.dua{text-align:center;margin-top:18px;color:var(--gold);font-size:1.05rem}
+
+/* details ticket */
+.ticket{background:linear-gradient(160deg,#fff3dc,#f7d9a0);color:var(--ink);border-radius:22px;padding:34px 22px;text-align:center;box-shadow:0 30px 50px #000a,inset 0 0 0 6px #fff3dc,inset 0 0 0 8px var(--wine);max-width:520px;margin:0 auto;transform-style:preserve-3d;transition:transform .15s}
+.ticket h3{font-size:1.5rem;color:var(--wine)}
+.big{font-family:'Rozha One',serif;font-size:2.6rem;color:var(--rani);line-height:1.1;margin:6px 0}
+.ticket p{margin:4px 0;font-weight:400}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0 6px}
+.cd div{background:var(--wine);color:var(--gold);border-radius:12px;padding:10px 0;box-shadow:0 5px 0 #3a0614}
+.cd b{display:block;font-family:'Rozha One',serif;font-size:1.7rem;font-weight:400;color:var(--cream)}
+.cd small{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase}
+.ticket .btn{margin-top:18px;background:linear-gradient(135deg,var(--wine),var(--rani));color:var(--cream);box-shadow:0 6px 0 #3a0614,0 12px 20px #0004}
+
+/* flip cards */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fc{height:190px;perspective:800px;cursor:pointer}
+.fi{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.3,.5,1)}
+.fc.flip .fi,.fc:hover .fi{transform:rotateY(180deg)}
+.fc div{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.fr{background:linear-gradient(145deg,var(--rani),var(--wine));border:2px solid var(--gold);box-shadow:0 12px 24px #0006}
+.fr em{font:700 2.4rem 'Rozha One',serif;color:var(--gold)}
+.fr span{font-size:1.05rem;font-family:'Cormorant Garamond',serif;font-weight:700}
+.bk{background:var(--cream);color:var(--ink);transform:rotateY(180deg);font-size:.88rem;font-weight:400;border:2px solid var(--marigold)}
+.hint{text-align:center;font-size:.78rem;color:var(--gold);margin-top:14px;letter-spacing:.1em}
+
+/* names */
+.garland{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:10px}
+.nm{background:linear-gradient(145deg,var(--marigold),var(--saffron));color:var(--ink);padding:16px 26px;border-radius:60px 60px 18px 18px;font-family:'Rozha One',serif;font-size:1.15rem;box-shadow:0 8px 0 #9c3f00,0 16px 24px #0006;transform:scale(.4) rotateX(70deg);opacity:0;transition:.7s cubic-bezier(.3,1.6,.5,1)}
+.in .nm{transform:none;opacity:1}
+.in .nm:nth-child(2){transition-delay:.15s}.in .nm:nth-child(3){transition-delay:.3s}.in .nm:nth-child(4){transition-delay:.45s}
+
+/* pics strip */
+.nopersp{perspective:none}
+.strip{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;padding:10px 4px 26px;scroll-snap-type:x proximity;scroll-padding:0 4px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip svg{flex:0 0 min(72vw,260px);width:min(72vw,260px);height:auto;scroll-snap-align:start;border-radius:18px;box-shadow:0 14px 26px #000a;border:2px solid var(--gold);pointer-events:none;-webkit-user-select:none;user-select:none}
+
+.contact{text-align:center}
+.contact .btn{margin:8px}
+.contact .num{font-family:'Rozha One',serif;font-size:1.9rem;color:var(--cream);margin:6px 0 16px;letter-spacing:.04em}
+footer{text-align:center;padding:40px 20px 56px;color:var(--gold);font-size:.9rem}
+.mq{margin:10px -20px 0;transform:rotate(-2.2deg);background:linear-gradient(90deg,var(--saffron),var(--rani),var(--saffron));border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);overflow:hidden;box-shadow:0 12px 24px #0007;position:relative;z-index:3}
+.mq div{display:flex;width:max-content;animation:mq 24s linear infinite;padding:12px 0}
+.mq span{font:700 1.25rem 'Cormorant Garamond',serif;font-style:italic;color:var(--cream);padding:0 20px;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+.pads{display:flex;justify-content:center;align-items:center;gap:20px;perspective:700px;margin:10px 0 20px}
+.pad{width:min(42vw,170px);aspect-ratio:1;border-radius:50%;border:6px solid var(--gold);background:radial-gradient(circle at 35% 30%,#fff3dc,#d9b27a 60%,#a9722f);color:var(--maroon);font:400 1.7rem 'Rozha One',serif;cursor:pointer;box-shadow:0 12px 0 #5e1d08,0 22px 28px #000a,inset 0 0 0 8px #e0893a;transition:transform .12s,box-shadow .12s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pad small{display:block;font:400 .66rem 'Jost',sans-serif;letter-spacing:.22em}
+.pad.t{width:min(32vw,128px);border-color:var(--marigold);font-size:1.4rem}
+.pad.hit{transform:translateY(8px) rotateX(24deg) scale(.95);box-shadow:0 3px 0 #5e1d08,0 8px 12px #000a,inset 0 0 0 8px #e0893a}
+.cnt{text-align:center;color:var(--gold);letter-spacing:.12em;font-size:.9rem}
+.how{text-align:center;max-width:460px;margin:0 auto 16px;font-size:1.05rem}
+.steps{max-width:420px;margin:0 auto 18px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:11px 14px 11px 54px;margin-bottom:9px;background:#ffffff14;border:1px solid #f6c45355;border-radius:14px;text-align:left}
+.steps li:before{content:counter(s);position:absolute;left:13px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--maroon);font:400 1rem 'Rozha One',serif;display:flex;align-items:center;justify-content:center}
+.steps b{color:var(--marigold);font-weight:500}
+.rs input{width:100%;max-width:340px;padding:14px 18px;border-radius:40px;border:2px solid var(--gold);background:var(--cream);color:var(--ink);font:400 1rem 'Jost',sans-serif;text-align:center;margin-bottom:14px;outline:0}
+.rs .btn{margin:8px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="lock">
+
+<div id="curtain">
+  <div class="panel l"></div><div class="panel r"></div>
+  <div class="seal">
+    <small>Aap sab ke liye</small>
+    <h1>Dholki ka<br>Bulawa</h1>
+    <button id="openBtn">Pardah uthayein</button>
+  </div>
+</div>
+
+<div id="petals"></div>
+
+<header id="hero">
+  <div class="bunting" id="bunt"></div>
+  <p class="tag">Pre-wedding Dholki Night</p>
+  <h1 class="names" id="nm"><span>Afira</span><span class="amp">weds</span><span>Zeeshan</span></h1>
+  <div class="stage">
+    <svg id="dholak" viewBox="0 0 320 190" role="img" aria-label="Illustration of a traditional dholak drum with marigold garland">
+      <defs>
+        <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0893a"/><stop offset=".5" stop-color="#a9461a"/><stop offset="1" stop-color="#5e1d08"/></linearGradient>
+        <radialGradient id="skin" cx=".4" cy=".4"><stop offset="0" stop-color="#fff3dc"/><stop offset="1" stop-color="#d9b27a"/></radialGradient>
+      </defs>
+      <path d="M62 48 Q160 14 258 56 L258 134 Q160 176 62 142 Z" fill="url(#wood)" stroke="#3a0e04" stroke-width="3"/>
+      <path d="M62 48 Q160 14 258 56 L258 70 Q160 30 62 62Z" fill="#f6c453" opacity=".85"/>
+      <path d="M62 128 Q160 162 258 120 L258 134 Q160 176 62 142Z" fill="#f6c453" opacity=".85"/>
+      <g stroke="#d81b60" stroke-width="3" fill="none" opacity=".9"><path d="M110 28 V160"/><path d="M160 20 V170"/><path d="M210 30 V158"/></g>
+      <g stroke="#fff3dc" stroke-width="2.4" fill="none"><path d="M68 56 L100 134 L132 50 L160 140 L188 48 L220 134 L252 58"/></g>
+      <ellipse cx="62" cy="95" rx="24" ry="50" fill="url(#skin)" stroke="#3a0e04" stroke-width="4"/>
+      <ellipse class="beat" cx="62" cy="95" rx="10" ry="22" fill="#2a0410"/>
+      <ellipse cx="258" cy="95" rx="17" ry="42" fill="url(#skin)" stroke="#3a0e04" stroke-width="4"/>
+      <ellipse cx="258" cy="95" rx="7" ry="16" fill="#8a4a14"/>
+      <g id="garl"></g>
+    </svg>
+  </div>
+  <p class="sub serif">Aao, sab mil kar dholki sajayein</p>
+  <div class="cue">scroll</div>
+</header>
+
+<div class="mq" aria-hidden="true"><div><span>Dholki ✿ Mehndi ✿ Mithai ✿ Naach ✿ Geet ✿ Chai ✿ Hansi ✿ </span><span>Dholki ✿ Mehndi ✿ Mithai ✿ Naach ✿ Geet ✿ Chai ✿ Hansi ✿ </span><span>Dholki ✿ Mehndi ✿ Mithai ✿ Naach ✿ Geet ✿ Chai ✿ Hansi ✿ </span><span>Dholki ✿ Mehndi ✿ Mithai ✿ Naach ✿ Geet ✿ Chai ✿ Hansi ✿ </span></div></div>
+
+<section class="rv">
+  <p class="tag">Ek chhota sa paigham</p>
+  <h2>Bring your smiles</h2>
+  <div class="rule"><i></i>✿<i></i></div>
+  <p class="msg">Taal dholak ki, <b>geet</b> apne, aur saath aap sab ka.<br>Bas muskurahatein le kar aaiye, <b>baaki sab hum sajayenge.</b></p>
+  <p class="dua serif">Aap ki dua aur mojoodgi hamari khushi ko mukammal karegi.</p>
+</section>
+
+<section>
+  <p class="tag">Tareekh &amp; Jagah</p>
+  <h2>Dholki Night</h2>
+  <div class="rule"><i></i>✿<i></i></div>
+  <div class="ticket rv" id="tk">
+    <h3>Afira Ijaz &amp; Zeeshan</h3>
+    <p class="big">07 · 12 · 2026</p>
+    <p>Monday, 7 December 2026</p>
+    <p style="margin-top:12px"><b>Bashir House</b><br>Toba Tek Singh</p>
+    <div class="cd" id="cd"><div><b id="d">0</b><small>Din</small></div><div><b id="h">0</b><small>Ghantay</small></div><div><b id="m">0</b><small>Minute</small></div><div><b id="s">0</b><small>Second</small></div></div>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bashir+House+Toba+Tek+Singh">Raasta dekhein</a>
+  </div>
+</section>
+
+<section class="nopersp">
+  <p class="tag">Riwayat ki jhalak</p>
+  <h2>Rang, Taal aur Khushiyan</h2>
+  <div class="rule"><i></i>✿<i></i></div>
+  <div class="strip" id="strip"></div>
+  <p class="hint">UNGLI SE SIDE MEIN SWIPE KAREIN</p>
+</section>
+
+<section>
+  <p class="tag">Us raat</p>
+  <h2>Kya kya hoga</h2>
+  <div class="rule"><i></i>✿<i></i></div>
+  <div class="grid rv">
+    <div class="fc"><div class="fi"><div class="fr"><em>۱</em><span>Dholak ki Taal</span></div><div class="bk">Dholak par ghar ke purane geet, aur sab ki awazein saath.</div></div></div>
+    <div class="fc"><div class="fi"><div class="fr"><em>۲</em><span>Naach Gana</span></div><div class="bk">Bachon se bare tak, koi baith nahi sakega. Pao khud thirkein ge!</div></div></div>
+    <div class="fc"><div class="fi"><div class="fr"><em>۳</em><span>Chai &amp; Mithai</span></div><div class="bk">Garam chai, meethi baatein aur dher saari mithai.</div></div></div>
+    <div class="fc"><div class="fi"><div class="fr"><em>۴</em><span>Rang Birangay</span></div><div class="bk">Peela, hara, gulabi: apna sab se rangeen joda pehen kar aaiye.</div></div></div>
+  </div>
+  <p class="hint">TAP KAREIN AUR PALTEIN</p>
+</section>
+
+<section class="rv">
+  <p class="tag">Khud bajayein</p>
+  <h2>Aap bhi dholak bajayein</h2>
+  <div class="rule"><i></i>✿<i></i></div>
+  <p class="how">Neeche do gol drum diye hain. Unhein ungli se dabayein aur dholak ki awaaz sunein.</p>
+  <ol class="steps"><li>Bade drum <b>“Dha”</b> ko dabayein: gehri, bhaari awaaz.</li><li>Chhote drum <b>“Tin”</b> ko dabayein: tez, khanakti awaaz.</li><li>Dono ko baari baari dabayein aur apni taal banayein.</li></ol>
+  <div class="pads"><button class="pad" data-s="d">Dha<small>BADA DRUM</small></button><button class="pad t" data-s="t">Tin<small>CHHOTA</small></button></div>
+  <p class="cnt" id="cnt">Ab tak 0 baar bajaya</p>
+  <p style="text-align:center;margin-top:18px"><button class="btn" id="taal">Poori taal suniye</button></p>
+  <p class="hint">Awaaz ke liye phone ki volume on rakhein</p>
+</section>
+
+<section class="rv" id="looking">
+  <p class="tag">Intezaar mein</p>
+  <h2>Looking forward to seeing</h2>
+  <div class="rule"><i></i>✿<i></i></div>
+  <div class="garland">
+    <div class="nm">Rubina Shahnaz</div><div class="nm">Yasmin Akhtar</div><div class="nm">Rani</div><div class="nm">Abdul Rehman</div>
+  </div>
+</section>
+
+<section class="rv rs" style="text-align:center">
+  <p class="tag">Pakka kar dein</p>
+  <h2>Aap aa rahe hain?</h2>
+  <div class="rule"><i></i>✿<i></i></div>
+  <input id="who" type="text" placeholder="Apna naam likhein" autocomplete="name"><br>
+  <a class="btn" id="yes" target="_blank" rel="noopener">Haan, zaroor aayenge</a>
+  <a class="btn" id="mb" target="_blank" rel="noopener" style="background:linear-gradient(135deg,var(--rani),var(--wine));color:var(--cream);box-shadow:0 6px 0 #3a0614,0 14px 24px #0006">Insha’Allah</a>
+</section>
+
+<section class="contact rv">
+  <p class="tag">Rabta</p>
+  <h2>Aane ki ittela dein</h2>
+  <div class="rule"><i></i>✿<i></i></div>
+  <p class="serif" style="font-size:1.25rem;margin-bottom:6px">Kisi bhi sawal ke liye hum se baat karein</p>
+  <p class="num">0334 1421986</p>
+  <a class="btn" href="tel:+923341421986">Call karein</a>
+  <a class="btn" target="_blank" rel="noopener" href="https://wa.me/923341421986?text=Assalam%20o%20Alaikum%2C%20main%20dholki%20mein%20aa%20raha%2Frahi%20hoon">WhatsApp</a>
+</section>
+
+<footer class="serif">Dholki baje gi, dil khilein ge.<br>Milte hain 7 December ko ✿</footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var cols=['#d81b60','#ff9f1c','#2e9e5b','#f6c453','#ff6d00','#8e24aa'];
+/* bunting */
+var b=$('#bunt');for(var i=0;i<14;i++){var f=document.createElement('i');f.className='flag';f.style.borderTopColor=cols[i%cols.length];f.style.animationDelay=(-i*.37)+'s';b.appendChild(f)}
+/* garland on dholak */
+var g=$('#garl'),s='';for(var j=0;j<11;j++){var x=70+j*18,y=150+Math.sin(j/10*Math.PI)*16;s+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+(j%2?'#ff9f1c':'#ff6d00')+'" stroke="#7a0f2e" stroke-width="1"/><circle cx="'+x+'" cy="'+y+'" r="2.5" fill="#f6c453"/>'}
+g.innerHTML=s;
+/* petals */
+var P=$('#petals');for(var k=0;k<22;k++){var p=document.createElement('span');p.className='petal';var z=10+Math.random()*14;p.style.cssText='left:'+Math.random()*100+'%;width:'+z+'px;height:'+z*1.3+'px;background:'+(k%3?'#ff9f1c':'#d81b60')+';animation-duration:'+(8+Math.random()*9)+'s;animation-delay:'+(-Math.random()*14)+'s;--dx:'+(Math.random()*160-80)+'px';P.appendChild(p)}
+/* picture strip: illustrated scenes */
+function scene(bg,inner){return '<svg viewBox="0 0 260 340" xmlns="http://www.w3.org/2000/svg"><rect width="260" height="340" fill="'+bg+'"/>'+inner+'</svg>'}
+function flower(cx,cy,r,c){var t='';for(var a=0;a<8;a++){t+='<ellipse cx="'+cx+'" cy="'+(cy-r)+'" rx="'+r*.45+'" ry="'+r+'" fill="'+c+'" transform="rotate('+a*45+' '+cx+' '+cy+')"/>'}return t+'<circle cx="'+cx+'" cy="'+cy+'" r="'+r*.4+'" fill="#f6c453"/>'}
+function garland(y){var t='';for(var i=0;i<9;i++){t+=flower(14+i*29,y+Math.sin(i/8*Math.PI)*22,11,i%2?'#ff9f1c':'#ff6d00')}return t}
+var sc=[
+ scene('#7a0f2e',garland(20)+'<g transform="translate(130 190)"><ellipse cx="-60" cy="0" rx="26" ry="62" fill="#e8c88f" stroke="#3a0e04" stroke-width="5"/><path d="M-60 -60 Q20 -90 62 -50 L62 50 Q20 90 -60 60Z" fill="#a9461a" stroke="#3a0e04" stroke-width="5"/><ellipse cx="62" cy="0" rx="19" ry="50" fill="#e8c88f" stroke="#3a0e04" stroke-width="5"/><path d="M-50 -55 L-20 50 L10 -62 L40 48 L60 -45" stroke="#fff3dc" stroke-width="3" fill="none"/></g><text x="130" y="312" fill="#f6c453" font-family="Georgia,serif" font-size="22" text-anchor="middle" font-style="italic">Dholak ki Taal</text>'),
+ scene('#2e9e5b','<g>'+flower(60,70,26,'#d81b60')+flower(200,60,22,'#ff9f1c')+flower(130,130,34,'#f6c453')+flower(50,210,24,'#fff3dc')+flower(210,200,28,'#d81b60')+flower(130,270,26,'#ff9f1c')+'</g><text x="130" y="326" fill="#fff3dc" font-family="Georgia,serif" font-size="22" text-anchor="middle" font-style="italic">Phoolon ki Chaadar</text>'),
+ scene('#ff9f1c','<g fill="#7a0f2e"><path d="M130 40 C60 80 60 160 130 200 C200 160 200 80 130 40Z"/></g><g fill="#fff3dc"><circle cx="130" cy="110" r="22"/><path d="M130 62 C112 82 112 96 130 100 C148 96 148 82 130 62Z" fill="#ff6d00"/></g><path d="M60 250 Q130 210 200 250 Q130 290 60 250Z" fill="#d81b60"/><path d="M60 250 Q130 230 200 250" stroke="#f6c453" stroke-width="4" fill="none"/><text x="130" y="322" fill="#4a0618" font-family="Georgia,serif" font-size="22" text-anchor="middle" font-style="italic">Diye aur Roshni</text>'),
+ scene('#d81b60','<g stroke="#f6c453" stroke-width="3" fill="none"><circle cx="130" cy="130" r="30"/><circle cx="130" cy="130" r="58"/><circle cx="130" cy="130" r="86"/></g><g>'+flower(130,130,16,'#fff3dc')+'</g><g fill="#2e9e5b"><circle cx="130" cy="44" r="8"/><circle cx="130" cy="216" r="8"/><circle cx="44" cy="130" r="8"/><circle cx="216" cy="130" r="8"/></g><text x="130" y="296" fill="#fff3dc" font-family="Georgia,serif" font-size="22" text-anchor="middle" font-style="italic">Mehndi ki Raat</text>')
+];
+$('#strip').innerHTML=sc.join('');
+/* open curtain */
+$('#openBtn').onclick=function(){$('#curtain').classList.add('open');document.body.classList.remove('lock')};
+/* reveal */
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.18});
+document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+/* flip on tap */
+document.querySelectorAll('.fc').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('flip')})});
+/* 3D tilt */
+function tilt(el,max){el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(800px) rotateY('+x*max+'deg) rotateX('+-y*max+'deg)'});el.addEventListener('pointerleave',function(){el.style.transform=''})}
+tilt($('#tk'),12);tilt($('#nm'),16);
+/* countdown to 7 Dec 2026, Pakistan time */
+var T=new Date('2026-12-07T00:00:00+05:00').getTime();
+function tick(){var d=T-Date.now();if(d<0)d=0;var v=[Math.floor(d/864e5),Math.floor(d%864e5/36e5),Math.floor(d%36e5/6e4),Math.floor(d%6e4/1e3)];['d','h','m','s'].forEach(function(id,i){$('#'+id).textContent=v[i]})}
+tick();setInterval(tick,1000);
+/* dholak pads */
+var AC,cnt=0,W={d:[176,.5,'sine'],t:[480,.2,'triangle']};
+function snd(k){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var a=W[k],o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=a[2];o.frequency.setValueAtTime(a[0],t);o.frequency.exponentialRampToValueAtTime(a[0]*.45,t+a[1]);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+a[1]);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+a[1])}catch(e){}}
+function burst(el){var r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;for(var i=0;i<9;i++){(function(i){var p=document.createElement('span'),an=Math.random()*6.28,d=60+Math.random()*70;p.style.cssText='position:fixed;z-index:60;pointer-events:none;width:10px;height:13px;border-radius:70% 0 70% 0;left:'+x+'px;top:'+y+'px;background:'+cols[i%cols.length];document.body.appendChild(p);p.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+Math.cos(an)*d+'px,'+(Math.sin(an)*d-30)+'px) rotate(300deg) scale(.4)',opacity:0}],{duration:800,easing:'ease-out'}).onfinish=function(){p.remove()}})(i)}}
+function play(el){snd(el.dataset.s);burst(el);el.classList.add('hit');setTimeout(function(){el.classList.remove('hit')},140);cnt++;$('#cnt').textContent='Ab tak '+cnt+' baar bajaya'+(cnt>20?' – wah, ustaad!':'')}
+document.querySelectorAll('.pad').forEach(function(p){p.addEventListener('click',function(){play(p)})});
+$('#taal').onclick=function(){'ddtdttdt'.split('').forEach(function(k,i){setTimeout(function(){play(document.querySelector('.pad[data-s='+k+']'))},i*280)})};
+/* rsvp */
+function rs(){var n=$('#who').value.trim(),w=(n?'Main '+n+' hoon. ':'')+'7 December ki dholki mein ',u='https://wa.me/923341421986?text=';$('#yes').href=u+encodeURIComponent('Assalam o Alaikum! '+w+'zaroor aayenge.');$('#mb').href=u+encodeURIComponent('Assalam o Alaikum! '+w+'Insha’Allah aane ki koshish karenge.')}
+$('#who').addEventListener('input',rs);rs();
+})();
+</script>
+</body>
+</html>
